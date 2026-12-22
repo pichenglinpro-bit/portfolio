@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three stages and two checks in one local tool · Pi-Cheng Lin</title>
+<title>From customer specification to quotation in one tool · Pi-Cheng Lin</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/portfolio/assets/css/site.css">
 </head>
@@ -27,38 +27,30 @@
 </header>
 
 <main class="main">
-<article class="study">
-  <h1 class="study__title">Three stages and two checks in one local tool</h1>
-  <p class="lede">I built this tool myself. It takes a new product introduction (NPI) case through three stages, and two checks gate every output. All data in the tool are simulated, not real data.</p>
+<article class="study npi">
+  <h1 class="study__title">From customer specification to quotation in one tool</h1>
+  <p class="lede">I built a local artificial intelligence (AI)-enabled tool that takes a new product introduction (NPI) case from specification review to quotation. At work, the same approach cut document preparation from one to two weeks to about two days. All data in the tool are simulated.</p>
 
-<div class="row">
-  <div class="row__text">
+<h2 id="the-challenge">The challenge</h2>
 
-    <h2 id="workflow">Workflow</h2>
+<p class="bar"><strong>Background.</strong> A new fiber-optic product starts with a specification review by the global research and development (R&amp;D) team, which sends feedback to the customer. After customer approval, R&amp;D prepares the specification and drawings, and the local engineering team builds the bill of materials (BOM) and calculates unit cost. The finished documents go to the commercial team, which handles the handover to the customer.</p>
 
-    <p class="bar"><strong>Stages.</strong> Stage 1 is design for manufacturability (DFM) review, Stage 2 is engineering release, and Stage 3 is costing and formal quotation.</p>
+<p class="bar bar--second"><strong>Pain points.</strong> Both teams handle new products alongside their other work, so the path from specification review to finished documents takes a long time. R&amp;D spends its time on specification review and drawings, while local engineering checks materials one by one to complete the BOM. When the specification changes, the drawing, BOM or cost sheet is easily left out of date.</p>
 
-    <p class="bar bar--violet"><strong>Cases.</strong> The demo has three cases: a 12-channel anti-reflection (AR) fiber array, a 24-channel fiber array and a 36-channel fan-out cable.</p>
+<h2 id="my-task">My task</h2>
 
-  </div>
+<p>As part of the local engineering team, I compiled each BOM from the factory’s material list and calculated the material cost. Specification review, customer feedback and document preparation later became my job too. I built this tool on my own initiative so that one person can take a case from specification review to quotation.</p>
 
-  <figure class="figure">
-<img src="/portfolio/assets/img/npi-workbench.png" width="3040" height="2080" alt="Screenshot of the workbench, with interface text in Chinese: columns for the raw input and for Stages 1, 2 and 3, and a panel for the two checks." />
-<figcaption class="figure__caption">Workbench screenshot: the raw input, Stages 1, 2 and 3, and the two checks. All values shown are simulated.</figcaption>
-</figure>
-
-</div>
-
-<h2 id="outputs-and-safeguards">Outputs and safeguards</h2>
+<h2 id="how-i-built-it">How I built it</h2>
 
 <div class="box">
 
-  <h3 class="tag" id="outputs">Outputs</h3>
+  <h3 class="tag" id="technology-choice">Technology choice</h3>
 
   <div class="row">
     <div class="row__text">
 
-      <p>Outputs include a part number, a process routing, a 3-page A3 drawing, a 7-sheet cost workbook and a quotation.</p>
+      <p>The tool produces every document, but AI does not write them, because every number must trace back to a source. AI reads the customer’s specification and returns facts with word-for-word quotes, and code checks each quote against the source. Code then rates the risks, calculates the cost, generates the drawing and fills in the document templates.</p>
 
     </div>
 
@@ -71,21 +63,59 @@
 
   <hr />
 
-  <h3 class="tag" id="safeguards">Safeguards</h3>
+  <h3 class="tag" id="architecture">Architecture</h3>
 
-  <ul>
-    <li><strong>Two checks gate every output:</strong> no confidential data leaks and no invented numbers.</li>
-    <li><strong>Failing artificial intelligence (AI) output is retried, then dropped.</strong> Output that fails a check goes back to the same model with the error list, up to 2 retries. If it still fails, nothing is written.</li>
-    <li><strong>AI estimates wait for an engineer.</strong> Until an engineer signs them off, outbound files mark them as awaiting confirmation, and approval is blocked.</li>
-  </ul>
+  <div class="row">
+    <div class="row__text">
+
+      <p>The workflow has three stages: design for manufacturability (DFM) review, engineering release, and costing with quotation. An engineer approves each stage before the case moves on. Every outbound document is also checked for confidential data and invented numbers, and a failed check blocks the output.</p>
+
+      <p>I kept approval with people because AI cannot judge every risk, and people carry the final responsibility. An engineer can also judge issues that depend on real-world conditions. Catching a bad AI result early also avoids spending tokens on the steps after it.</p>
+
+      <p>Until an engineer signs off an AI estimate, outbound files mark it as awaiting confirmation, and approval is blocked. For demos, a run-all button signs off and approves every stage automatically.</p>
+
+    </div>
+
+    <figure class="figure">
+<img src="/portfolio/assets/img/npi-architecture.png" width="1840" height="2240" alt="Flow diagram, top to bottom: customer specification, Stage 1, Stage 2, Stage 3, finished documents. Each stage lists what AI does and what code does. An engineer approves after every stage, and a side band shows the checks." />
+<figcaption class="figure__caption">The three stages, the split between AI and code, and the approval after each stage.</figcaption>
+</figure>
+
+  </div>
+
+  <hr />
+
+  <h3 class="tag" id="implementation">Implementation</h3>
+
+  <div class="row">
+    <div class="row__text">
+
+      <p>I designed the three-stage flow, compiled the rules for risk and cost, and decided where an engineer must approve. I also prepared the simulated customer cases and factory data, and tested the results by hand. I used AI coding assistants to develop the tool.</p>
+
+      <p>The tool runs as a local web app and produces 11 files per case, from the DFM reply to the quotation.</p>
+
+    </div>
+
+    <figure class="figure">
+<img src="/portfolio/assets/img/npi-workbench.png" width="3040" height="2080" alt="Screenshot of the workbench, with interface text in Chinese: columns for the raw input and for Stages 1, 2 and 3, and a panel for the two checks." />
+<figcaption class="figure__caption">Workbench screenshot: the raw input, Stages 1, 2 and 3, and the two checks. All values shown are simulated.</figcaption>
+</figure>
+
+  </div>
 
 </div>
 
-<h2 id="data-and-running-it">Data and running it</h2>
+<h2 id="results">Results</h2>
 
-<p class="bar"><strong>Simulated data.</strong> The factory rules were compiled from the company-level settings of a fiber array unit (FAU) document simulator. Demo fill-in values are not real labor hours, quantities or unit prices.</p>
+<ul>
+  <li><strong>Time.</strong> At work, this set of documents took me one to two weeks by hand, and now takes about two days with the same approach. This tool rebuilds that approach with simulated data.</li>
+  <li><strong>Consistency.</strong> When an earlier stage is rerun, the tool clears the later files, so no drawing, BOM or cost sheet stays on an old version.</li>
+  <li><strong>Checks.</strong> In all three simulated demo cases, the checks found 0 confidential leaks, 0 invented numbers and 0 formula errors.</li>
+</ul>
 
-<p class="bar bar--violet"><strong>Local only.</strong> The tool runs as a local web app; the server binds only to 127.0.0.1.</p>
+<h2 id="what-i-learned">What I learned</h2>
+
+<p>My previous version covered too much, and I later cut it down to three stages. I also tested the full flow with real AI too late, when demo values had already mixed into the last two stages. Next time, I would start with three stages and run real AI from the start.</p>
 
 </article>
 

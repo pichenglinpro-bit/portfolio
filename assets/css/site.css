@@ -2,17 +2,17 @@
    色票和字級只在檔頭的變數定義一次，下面的規則只用變數（TESTS STEP5-3）。 */
 
 :root {
-  /* 色票：第 07–09 頁（BRIEF「風格」），加上同一組灰階 */
+  /* 色票：BRIEF「風格」的四色，加上同一組灰階（偏藍） */
   --ink: #14171A;      /* 墨色：標題、內文 */
   --sub: #57606A;      /* 深灰：圖說、第一條側邊細條、淺底框裡的灰字（PLANS 暫定第 4 項） */
   --muted: #6E7781;    /* 灰：導覽、頁尾（PLANS 暫定第 4 項） */
-  --rule: #D8DEE4;     /* 細線、淺底框的框線 */
-  --frame: #24292F;    /* 細灰圖框：第 07 頁的圖框色，同一組灰階 */
-  --tint: #F6F8FA;     /* 淺底框 */
+  --rule: #D3E0EF;     /* 細線、淺底框的框線 */
+  --frame: #C5D3E4;    /* 細灰圖框 */
+  --tint: #F3F8FF;     /* 淺底框 */
   --paper: #FFFFFF;    /* 底色 */
-  --steel: #1F4E79;    /* 眉標、連結、清單的圓點 */
-  --violet: #5B4B8A;   /* 第二條側邊細條 */
-  --tag: #FFF3B0;      /* 黃底小標 */
+  --main: #0B63CE;     /* 藍： 眉標、連結、清單的圓點 */
+  --second: #E8590C;   /* 橘：第二條側邊細條、第二張卡片的色線；字不用，對白底不到 AA */
+  --tag: #FFE066;      /* 黃底小標 */
 
   /* 字級換算表（PLANS 暫定第 6 項）：桌機 */
   --fs-meta: 12px;     /* 頁尾、眉標、導覽 */
@@ -69,7 +69,7 @@ body {
 }
 
 a {
-  color: var(--steel);
+  color: var(--main);
 }
 
 /* 上下標：字級也要在字級表裡；line-height: 0 讓行距不被撐開 */
@@ -131,7 +131,7 @@ a.masthead__name:focus-visible {
 
 .eyebrow {
   margin: 0;
-  color: var(--steel);
+  color: var(--main);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -226,11 +226,13 @@ a.masthead__name:focus-visible {
 }
 
 .study p,
-.study ul {
+.study ul,
+.study ol {
   margin: 0 0 16px;
 }
 
-.study ul {
+.study ul,
+.study ol {
   padding-left: 24px;
 }
 
@@ -239,7 +241,7 @@ a.masthead__name:focus-visible {
 }
 
 .study li::marker {
-  color: var(--steel);
+  color: var(--main);
 }
 
 /* 黃底小標（A4：上下 2.5 pt、左右 4.5 pt 的內距） */
@@ -250,14 +252,14 @@ a.masthead__name:focus-visible {
   background: var(--tag);
 }
 
-/* 側邊細條：第 07 頁 Introduction 的兩段，第一段深灰、第二段紫 */
+/* 側邊細條：第 07 頁 Introduction 的兩段，第一段深灰、第二段橘 */
 .bar {
   padding-left: 14px;
   border-left: var(--rule-bar) solid var(--sub);
 }
 
-.bar--violet {
-  border-left-color: var(--violet);
+.bar--second {
+  border-left-color: var(--second);
 }
 
 /* 兩欄：圖在左、文字在右（第 07 頁左欄 245 pt、右欄 253 pt、中間 22.5 pt）。
@@ -313,6 +315,36 @@ a.masthead__name:focus-visible {
   border-top: var(--rule-hair) solid var(--rule);
 }
 
+/* 三格並排（02 Novelty）：和淺底框同一套底色和細線；編號由 CSS 依順序產生 */
+.study .cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 32px;
+  counter-reset: cell;
+}
+
+.study .cells > div {
+  margin: 0;
+  padding: 16px;
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--tint);
+  counter-increment: cell;
+}
+
+.study .cells h3 {
+  margin: 0 0 12px;
+}
+
+.cells h3::before {
+  content: counter(cell) ". ";
+  color: var(--main);
+}
+
+.study .cells p {
+  margin: 0;
+}
+
 /* 細灰圖框：第 07 頁框裡的資料圖（A4 0.65 pt）；示意圖不加框 */
 .box img {
   border: var(--rule-hair) solid var(--frame);
@@ -338,9 +370,87 @@ a.masthead__name:focus-visible {
   margin: 32px 0;
 }
 
+/* 02 總覽：左欄放得下「Buffer Layer Control」一整行 */
+.ald .split {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+}
+
 /* 兩欄等寬（00 首頁：左 NPI、右 ALD） */
 .split--even {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+/* 比 .study h1 優先，標題的間距才不會被它歸零 */
+.study .study__title {
+  margin: 20px 0 16px;
+}
+
+/* 00 首頁：標題顯示成大寫，資料檔照一般寫法 */
+.home .study__title {
+  text-transform: uppercase;
+}
+
+/* 卡片（00 首頁）：和淺底框同一套底色和細線，上緣一條粗色線，左藍、右橘。
+   整張都能點，連結是標題那一行。不用陰影、漸層、圓角（BRIEF「裝飾」）。 */
+.card {
+  position: relative;
+  padding: 24px;
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--tint);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--rule-hair));
+  left: calc(-1 * var(--rule-hair));
+  right: calc(-1 * var(--rule-hair));
+  height: var(--rule-bar);
+  background: var(--main);
+}
+
+.card--second::before {
+  background: var(--second);
+}
+
+.study .card__no {
+  margin: 0 0 8px;
+  color: var(--main);
+  font-weight: 700;
+}
+
+.study .card h2 {
+  margin: 0 0 16px;
+}
+
+.card h2 a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card:hover {
+  background: var(--paper);
+}
+
+.card:hover h2 a {
+  text-decoration-thickness: 2px;
+}
+
+.card h2 a:focus-visible {
+  outline: none;
+}
+
+.card h2 a:focus-visible::after {
+  outline: 2px solid var(--main);
+  outline-offset: 2px;
 }
 
 .split > * > :first-child {
@@ -364,6 +474,18 @@ a.masthead__name:focus-visible {
 @media (max-width: 860px) {
   .split {
     display: block;
+  }
+
+  .study .cells {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split > * > .tag:last-child {
+    margin-bottom: 12px;
+  }
+
+  .card + .card {
+    margin-top: 16px;
   }
 
   .row {

@@ -27,41 +27,71 @@
 </header>
 
 <main class="main">
-<article class="study">
+<article class="study ald">
   <h1 class="study__title">Tuning argon plasma time in each deposition cycle</h1>
   <p class="lede">Adding 30 s of argon plasma to each cycle raised the coated alloy’s polarization resistance from 1.8 to 74.7 kΩ·cm<sup>2</sup>. At 40 s, oxygen vacancies increased again.</p>
+
+<h2 id="novelty">Novelty</h2>
+
+<p class="bar"><strong>Direct Enhancement.</strong> This was the first reported use of atomic layer plasma treatment (ALPT), also called atomic layer annealing, to protect a metal from corrosion.</p>
+
+<h2 id="experimental-design">Experimental design</h2>
 
 <div class="row">
   <div class="row__text">
 
-    <h2 id="introduction">Introduction</h2>
+    <h3 class="tag" id="design">Design</h3>
 
-    <p class="bar"><strong>Aim.</strong> Slow the corrosion of a Mg–Ca alloy coated with a ZrO<sub>2</sub> film grown by atomic layer deposition (ALD).</p>
+    <p>The aim was to slow the corrosion of a Mg–Ca alloy with a ZrO<sub>2</sub> film grown by atomic layer deposition (ALD). The question was how long the argon plasma step should last.</p>
 
-    <p class="bar bar--violet"><strong>Approach.</strong> ZrO<sub>2</sub> was grown on Mg-1.0 wt% Ca at 250 °C by thermal-driven ALD (TALD). Each cycle added an argon plasma step (200 sccm Ar, 300 W) lasting 0–40 s. The paper calls this step atomic layer plasma treatment (ALPT).</p>
+    <ul>
+      <li><strong>Changed:</strong> plasma time in every cycle, at 0, 10, 20, 30, or 40 s.</li>
+      <li><strong>Control:</strong> the ZrO<sub>2</sub> film grown without ALPT.</li>
+      <li><strong>Also compared:</strong> the bare alloy, and a 300-cycle film grown without ALPT.</li>
+      <li><strong>Kept the same:</strong> deposition at 250 °C, with 200 sccm of argon and 300 W for the plasma.</li>
+    </ul>
 
   </div>
 
   <figure class="figure">
-<img src="/portfolio/assets/img/p3-spotlight-stack.png" width="2064" height="1704" alt="Exploded layer drawing: argon plasma acts on the zirconia film from above, and the magnesium–calcium alloy is the bottom layer." />
-<figcaption class="figure__caption">Schematic, not to scale: ZrO<sub>2</sub> grown by ALD on a Mg–Ca alloy, with an argon plasma step in each cycle.</figcaption>
+<img src="/portfolio/assets/img/p3-alpt-design.png" width="1840" height="1320" alt="Design diagram: five coated samples in a row, with argon plasma times of 0, 10, 20, 30, and 40 s in every cycle. The 0 s sample is the control. Below are two more samples: the bare alloy and a thicker 300-cycle film without plasma." />
+<figcaption class="figure__caption">Schematic, not to scale: the samples compared. Filled circles show plasma time as a share of 40 s.</figcaption>
 </figure>
 
 </div>
 
-<h2 id="results-and-conclusion">Results and conclusion</h2>
+<div class="row">
+  <div class="row__text">
 
-<h3 class="tag" id="results">Results</h3>
+    <h3 class="tag" id="procedure">Procedure</h3>
+
+    <ol>
+      <li><strong>Prepare.</strong> Grind the Mg-1.0 wt% Ca alloy, clean it in acetone, and dry it with nitrogen.</li>
+      <li><strong>Deposit.</strong> Grow ZrO<sub>2</sub> by thermal-driven ALD, with the argon plasma step at the end of each cycle.</li>
+      <li><strong>Examine.</strong> Use X-ray diffraction (XRD) for crystal structure and X-ray photoelectron spectroscopy (XPS) for oxygen vacancies.</li>
+      <li><strong>Test.</strong> Measure corrosion in simulated body fluid at 37 °C, with electrochemical impedance spectroscopy and polarization curves.</li>
+    </ol>
+
+  </div>
+
+  <figure class="figure">
+<img src="/portfolio/assets/img/p3-alpt-timing.png" width="1840" height="1264" alt="Timing diagram of one deposition cycle in five steps: zirconium precursor, 20 s argon purge, water, 20 s argon purge, and argon plasma for 0–40 s. The control cycle stops after step four." />
+<figcaption class="figure__caption">Schematic, not to scale: one deposition cycle, with and without the ALPT step.</figcaption>
+</figure>
+
+</div>
+
+<h2 id="results">Results</h2>
 
 <div class="box">
   <div class="row row--results">
     <div class="row__text">
 
-      <p>X-ray diffraction (XRD) showed the tetragonal (111) peak growing steadily as ALPT time went from 0 to 40 s.</p>
+      <h3 class="tag" id="structure-and-defects">Structure and defects</h3>
 
-      <p>X-ray photoelectron spectroscopy (XPS) tracked the Zr<sup>3+</sup> share, a measure of oxygen vacancies. It fell from about 20.4% without ALPT to about 6–8% at 10–30 s. At 40 s, it rose to 14.9%.</p>
+      <p>XRD showed the tetragonal (111) peak growing steadily as ALPT time went from 0 to 40 s.</p>
 
-      <p>Polarization resistance rose from 1.8 kΩ·cm<sup>2</sup> without ALPT to <strong>74.7 kΩ·cm<sup>2</sup></strong> with 30 s of ALPT per cycle. Corrosion current density fell from 1.57 × 10<sup>−4</sup> A/cm<sup>2</sup> on the bare alloy to 2.08 × 10<sup>−5</sup> A/cm<sup>2</sup> with ZrO<sub>2</sub> alone. With 30 s of ALPT, it fell to 4.63 × 10<sup>−6</sup> A/cm<sup>2</sup>.</p>
+      <p>XPS tracked the Zr<sup>3+</sup> share, a measure of oxygen vacancies. It fell from about 20.4% without ALPT to about 6–8% at 10–30 s. At 40 s, it rose to 14.9%.</p>
 
     </div>
 
@@ -74,15 +104,72 @@
 
   <hr />
 
-  <h3 class="tag" id="conclusion">Conclusion</h3>
+  <div class="row row--results">
+    <div class="row__text">
 
-  <ul>
-    <li><strong>Plasma time is a process lever.</strong> With 30 s of ALPT, a 200-cycle film matched a 300-cycle film without ALPT (66.9 kΩ·cm<sup>2</sup>).</li>
-    <li><strong>Structure and defects changed together.</strong> From 0 to 30 s, the tetragonal (111) peak grew and the Zr<sup>3+</sup> share dropped.</li>
-    <li><strong>More plasma is not always better.</strong> At 40 s, the Zr<sup>3+</sup> share rose again to 14.9%.</li>
-  </ul>
+      <h3 class="tag" id="polarization-resistance">Polarization resistance</h3>
 
+      <p>Polarization resistance rose from 1.8 kΩ·cm<sup>2</sup> without ALPT to <strong>74.7 kΩ·cm<sup>2</sup></strong> with 30 s of ALPT per cycle.</p>
+
+      <p>Without ALPT, the film needed 300 cycles to reach a similar value, 66.9 kΩ·cm<sup>2</sup>. At 400 cycles, it reached 123.1 kΩ·cm<sup>2</sup>.</p>
+
+    </div>
+
+    <figure class="figure">
+<img src="/portfolio/assets/img/p3-rp-cycles.png" width="1600" height="928" alt="Bar chart of polarization resistance in kΩ·cm2: 1.8 for 200 cycles without ALPT, 74.7 for 200 cycles with 30 s of ALPT, 66.9 for 300 cycles without ALPT, and 123.1 for 400 cycles without ALPT." />
+<figcaption class="figure__caption">Plasma compared with thickness. Higher is better. Values from the text of my 2021 article.</figcaption>
+</figure>
+
+  </div>
+
+  <hr />
+
+  <div class="row row--results">
+    <div class="row__text">
+
+      <h3 class="tag" id="corrosion-current">Corrosion current</h3>
+
+      <p>Corrosion current density fell from 1.57 × 10<sup>−4</sup> A/cm<sup>2</sup> on the bare alloy to 2.08 × 10<sup>−5</sup> A/cm<sup>2</sup> with ZrO<sub>2</sub> alone. With 30 s of ALPT, it fell to 4.63 × 10<sup>−6</sup> A/cm<sup>2</sup>.</p>
+
+      <p>At 40 s, it rose again to 8.19 × 10<sup>−6</sup> A/cm<sup>2</sup>.</p>
+
+    </div>
+
+    <figure class="figure">
+<img src="/portfolio/assets/img/p3-icorr.png" width="1600" height="1024" alt="Dot plot of corrosion current density on a log scale. It falls from the bare alloy to the film without ALPT, reaches its lowest value at 30 s of ALPT, and rises again at 40 s." />
+<figcaption class="figure__caption">Lower is better. Values from Table 2 of my 2021 article.</figcaption>
+</figure>
+
+  </div>
+
+  <hr />
+
+  <div class="row row--results">
+    <div class="row__text">
+
+      <h3 class="tag" id="long-term-immersion">Long-term immersion</h3>
+
+      <p>Corrosion of the alloy releases hydroxide, so a slower rise in pH means slower corrosion.</p>
+
+      <p>The solution reached pH 7.8 after 4 h with the bare alloy and 48 h with ZrO<sub>2</sub> alone. With 30 s of ALPT, it took 72 h.</p>
+
+    </div>
+
+    <figure class="figure">
+<img src="/portfolio/assets/img/p3-ph.png" width="1600" height="1000" alt="Range chart of immersion time to reach pH 7.8 and pH 10.2: 4 and 48 h for the bare alloy, 48 and 96 h for the film without ALPT, and 72 and 144 h with 30 s of ALPT." />
+<figcaption class="figure__caption">Later is better. Values from the text of my 2021 article.</figcaption>
+</figure>
+
+  </div>
 </div>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<ul>
+  <li><strong>Plasma time is a process lever.</strong> With 30 s of ALPT, a 200-cycle film matched a 300-cycle film without ALPT (66.9 kΩ·cm<sup>2</sup>).</li>
+  <li><strong>Structure and defects changed together.</strong> From 0 to 30 s, the tetragonal (111) peak grew and the Zr<sup>3+</sup> share dropped.</li>
+  <li><strong>More plasma is not always better.</strong> At 40 s, the Zr<sup>3+</sup> share rose again to 14.9%, and corrosion resistance dropped.</li>
+</ul>
 
 <h2 id="paper">Paper</h2>
 

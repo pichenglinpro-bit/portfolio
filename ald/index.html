@@ -27,65 +27,289 @@
 </header>
 
 <main class="main">
-<article class="study">
+<article class="study ald">
   <h1 class="study__title">Three ways to protect Mg–Ca alloy with oxide films</h1>
   <p class="lede">Three first-author studies share one goal: make an oxide film grown by atomic layer deposition (ALD) protect a Mg–Ca alloy from corrosion. Each study changed a different part of the stack.</p>
+
+<h2 id="novelty">Novelty</h2>
+
+<div class="cells">
+  <div>
+
+    <h3 id="direct-enhancement">Direct Enhancement</h3>
+
+    <p>This was the first reported use of atomic layer plasma treatment (ALPT), also called atomic layer annealing, to protect metal from corrosion.</p>
+
+  </div>
+  <div>
+
+    <h3 id="buffer-layer-control">Buffer Layer Control</h3>
+
+    <p>Equal-channel angular pressing (ECAP) of the alloy raised CaO in the native oxide, the buffer layer under the film, and the ZrO<sub>2</sub> grew more crystalline.</p>
+
+  </div>
+  <div>
+
+    <h3 id="material-selection">Material Selection</h3>
+
+    <p>This study tested HfZrO<sub>2</sub>, a dielectric from the semiconductor field rarely used against corrosion, as a protective film on a biodegradable Mg–Ca alloy.</p>
+
+  </div>
+</div>
+
+<h3 class="tag" id="co-author-studies">Co-author studies</h3>
+
+<ul>
+  <li><strong>Friction stir processing (2026).</strong> This study treated a new rare-earth magnesium alloy, then linked its grains, precipitates, and dissolved elements to corrosion measurements.</li>
+  <li><strong>Multilayer films (2025).</strong> This study kept the total film thickness constant to compare single-, double-, and four-layer coatings of Al<sub>2</sub>O<sub>3</sub> and ZrO<sub>2</sub> on a Mg–Ca alloy.</li>
+  <li><strong>Oxide comparison (2023).</strong> This study compared HfO<sub>2</sub>, ZrO<sub>2</sub>, TiO<sub>2</sub>, and Al<sub>2</sub>O<sub>3</sub> ALD films on an aluminum composite that corrodes at micro-cracks around its silicon carbide particles.</li>
+  <li><strong>Shape memory alloy (2021).</strong> This study grew TiO<sub>2</sub> on a NiTi alloy, a little-studied use of ALD, and tested bending, nickel release, and cell response.</li>
+  <li><strong>Core–shell nanoparticles (2019).</strong> This study wrapped silver nanoparticles in an ultrathin ALD Al<sub>2</sub>O<sub>3</sub> shell that resists acid and sulfur and keeps a strong Raman signal.</li>
+  <li><strong>Mixture screening (2018).</strong> This study built one patterned silicon nanowire substrate, topped with silver, that separates a mixture and detects its components by Raman scattering.</li>
+</ul>
+
+<h2 id="experimental-design">Experimental design</h2>
 
 <div class="row">
   <div class="row__text">
 
-    <h2 id="one-goal-three-approaches">One goal, three approaches</h2>
+    <p>Each first-author study changed one part of the stack and had its own control. The alloys and deposition conditions differ between studies, so their values should not be compared directly.</p>
 
-    <p class="bar"><strong>Aim.</strong> Slow the corrosion of a Mg–Ca alloy coated with an oxide film grown by ALD.</p>
+    <p>These three studies followed the same four steps:</p>
 
-    <p class="bar bar--violet"><strong>Approach.</strong> Each study changed one part of the stack: the deposition process, the substrate, or the film composition. The drawing marks where.</p>
+    <ol>
+      <li><strong>Prepare.</strong> Grind the alloy with silicon carbide paper, clean it in acetone, and dry it with nitrogen.</li>
+      <li><strong>Deposit.</strong> Grow the oxide film by ALD at 200 °C or 250 °C.</li>
+      <li><strong>Examine.</strong> Study the film with X-ray diffraction and transmission electron microscopy.</li>
+      <li><strong>Test.</strong> Measure corrosion in simulated body fluid at 37 °C, with electrochemical impedance spectroscopy (EIS) and polarization curves.</li>
+    </ol>
 
   </div>
 
   <figure class="figure">
-<img src="/portfolio/assets/img/ald-overview.png" width="1840" height="1720" alt="Exploded layer drawing, top to bottom: an argon plasma layer, an oxide film, and a Mg–Ca alloy. Labels mark the process, the film composition, and the substrate. A dashed arrow shows the alloy’s indirect effect on the film." />
+<img src="/portfolio/assets/img/ald-overview.png" width="1840" height="1720" alt="Exploded layer drawing, top to bottom: an argon plasma layer, an oxide film, a native oxide, and a Mg–Ca alloy. Labels mark direct enhancement, material selection, and buffer layer control. Dashed arrows show the alloy’s indirect effect on the film through the native oxide." />
 <figcaption class="figure__caption">Schematic, not to scale: the part of the stack that each first-author study changed.</figcaption>
 </figure>
 
 </div>
 
-<h2 id="the-three-approaches">The three approaches</h2>
+<div class="row">
+  <div class="row__text">
 
-<h3 class="tag" id="change-the-process">Change the process</h3>
+    <h3 class="tag" id="direct-enhancement-1">Direct Enhancement</h3>
 
-<p>Each deposition cycle gained an argon plasma step lasting 0–40 s. In X-ray diffraction (XRD), the tetragonal (111) peak grew steadily with plasma time. In X-ray photoelectron spectroscopy (XPS), the Zr<sup>3+</sup> share, a measure of oxygen vacancies, fell and then rose.</p>
+    <ul>
+      <li><strong>Changed:</strong> the film itself, with 0–40 s of ALPT, an argon plasma step, in every deposition cycle.</li>
+      <li><strong>Control:</strong> the ZrO<sub>2</sub> film grown without plasma.</li>
+      <li><strong>Procedure:</strong> each cycle ran a zirconium precursor pulse, an argon purge, a water pulse, a second purge, and then the plasma step.</li>
+      <li><strong>Measured:</strong> crystal structure, oxygen vacancies, and corrosion resistance.</li>
+    </ul>
 
-<p><a href="/portfolio/ald/ar-alpt/">Read the argon plasma study</a></p>
+  </div>
 
-<h3 class="tag" id="change-the-substrate">Change the substrate</h3>
+  <figure class="figure">
+<img src="/portfolio/assets/img/p3-alpt-cycle.png" width="1840" height="1616" alt="Cycle diagram with five numbered steps: zirconium pulse, argon purge, water pulse, argon purge, and argon plasma. A dashed arrow from the second purge back to the start marks the control film, which skips the plasma step." />
+<figcaption class="figure__caption">Schematic: one deposition cycle. The last step is ALPT.</figcaption>
+</figure>
 
-<p>The Mg–Ca alloy was processed by equal-channel angular pressing (ECAP) before deposition. In XPS of the native oxide, the Ca–O share was higher after ECAP than on the extruded alloy. The paper’s title names the effect: an indirect enhancement of ALD thin-film properties.</p>
+</div>
 
-<p><a href="/portfolio/ald/cao-interlayer/">Read the alloy pressing study</a></p>
+<div class="row">
+  <div class="row__text">
 
-<h3 class="tag" id="change-the-film-composition">Change the film composition</h3>
+    <h3 class="tag" id="buffer-layer-control-1">Buffer Layer Control</h3>
 
-<p>This study compared an HfZrO<sub>2</sub> film with a ZrO<sub>2</sub> film. In consecutive electrochemical impedance spectroscopy (EIS) runs, the corrosion resistance of the HfZrO<sub>2</sub> film declined faster than that of the ZrO<sub>2</sub> film. By the fifth run, the two were similar.</p>
+    <ul>
+      <li><strong>Changed:</strong> the buffer layer, by processing the alloy with ECAP before deposition.</li>
+      <li><strong>Control:</strong> the ZrO<sub>2</sub> film on the extruded alloy without ECAP.</li>
+      <li><strong>Procedure:</strong> the alloy was extruded at 300 °C, then pressed in 4 passes at 250 °C and 4 more at 230 °C before coating.</li>
+      <li><strong>Measured:</strong> grain size, buffer layer, film structure, scratch resistance, and corrosion current density.</li>
+    </ul>
 
-<p><a href="/portfolio/ald/hfzro2-eis/">Read the film composition study</a></p>
+  </div>
+
+  <figure class="figure">
+<img src="/portfolio/assets/img/p6-ecap-process.png" width="1840" height="1616" alt="Process diagram: an extruded rod goes straight to coating as the control, or first through an angled channel. Two cross-sections below show coarse grains in the control and finer grains with more CaO in the buffer layer, a native oxide, after pressing." />
+<figcaption class="figure__caption">Schematic, not to scale: the control route and the ECAP route.</figcaption>
+</figure>
+
+</div>
+
+<div class="row">
+  <div class="row__text">
+
+    <h3 class="tag" id="material-selection-1">Material Selection</h3>
+
+    <ul>
+      <li><strong>Changed:</strong> the film material, from ZrO<sub>2</sub> to HfZrO<sub>2</sub> grown as alternating HfO and ZrO layers.</li>
+      <li><strong>Control:</strong> a ZrO<sub>2</sub> film with the same number of deposition cycles.</li>
+      <li><strong>Procedure:</strong> the 200-cycle films went through five EIS rounds in a row, and cells were cultured in extract from the coated alloy.</li>
+      <li><strong>Measured:</strong> polarization resistance in each round, and the effect on cells.</li>
+    </ul>
+
+  </div>
+
+  <figure class="figure">
+<img src="/portfolio/assets/img/p4-hzo-process.png" width="1840" height="1616" alt="Process diagram: zirconium oxide and hafnium oxide layers are grown in turn on the alloy. The mixed film and a zirconia control film then go through five numbered impedance rounds in simulated body fluid." />
+<figcaption class="figure__caption">Schematic, not to scale: film growth, the two films compared, and the repeated EIS rounds.</figcaption>
+</figure>
+
+</div>
+
+<h2 id="results">Results</h2>
+
+<div class="split">
+  <div>
+
+    <h3 class="tag" id="direct-enhancement-2">Direct Enhancement</h3>
+
+  </div>
+  <div>
+
+    <p>With 30 s of ALPT in every cycle, the film gave the most corrosion protection. It was more crystalline and had fewer oxygen vacancies than the film grown without plasma.</p>
+
+    <p><a href="/portfolio/ald/ar-alpt/">Read the argon plasma study</a></p>
+
+  </div>
+</div>
+
+<div class="split">
+  <div>
+
+    <h3 class="tag" id="buffer-layer-control-2">Buffer Layer Control</h3>
+
+  </div>
+  <div>
+
+    <p>The ZrO<sub>2</sub> film was more crystalline on the ECAP alloy, and its corrosion current density was lower than on the extruded alloy. The paper links this to more CaO in the native oxide, which should fit the ZrO<sub>2</sub> lattice better than MgO does.</p>
+
+    <p><a href="/portfolio/ald/cao-interlayer/">Read the alloy pressing study</a></p>
+
+  </div>
+</div>
+
+<div class="split">
+  <div>
+
+    <h3 class="tag" id="material-selection-2">Material Selection</h3>
+
+  </div>
+  <div>
+
+    <p>The HfZrO<sub>2</sub> film kept a higher polarization resistance than ZrO<sub>2</sub> through the fourth EIS round. In cell tests, extract from the HfZrO<sub>2</sub> sample showed no statistical difference from the control group.</p>
+
+    <p><a href="/portfolio/ald/hfzro2-eis/">Read the material selection study</a></p>
+
+  </div>
+</div>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>How well an oxide film protects the alloy depends on how it is grown, what it is grown on, and what it is made of. All three approaches gave better protection than their own controls, but each had a limit.</p>
+
+<ul>
+  <li><strong>Direct Enhancement:</strong> more plasma is not always better. At 40 s, oxygen vacancies increased again and corrosion resistance dropped.</li>
+  <li><strong>Buffer Layer Control:</strong> the film on the ECAP alloy ruptured at a lower load in scratch tests.</li>
+  <li><strong>Material Selection:</strong> the HfZrO<sub>2</sub> film declined faster, and by the fifth EIS round it was similar to ZrO<sub>2</sub>.</li>
+</ul>
 
 <h2 id="papers">Papers</h2>
 
-<p>I am the first author of all three studies. The papers print my name as Pi-Chen Lin or P.C. Lin.</p>
+<p>I am the first author of three papers and a co-author of six others. The papers print my name as Pi-Chen Lin or P.C. Lin.</p>
 
-<p>Pi-Chen Lin, Jun-Yu Li, Hou-Jen Chen, Kaifan Lin, Miin-Jang Chen, Kun-Ming Lin, Hsin-Chih Lin. Indirect Enhancement of ALD Thin-Film Properties Induced by the ECAP Modification of an As-Extruded Mg-Ca Alloy. <em>Micromachines</em> 15 (2024) 1006.</p>
+<div class="split">
+  <div>
 
-<p><a href="https://doi.org/10.3390/mi15081006">https://doi.org/10.3390/mi15081006</a></p>
+    <h3 class="tag" id="first-author">First author</h3>
 
-<p>Pi-Chen Lin, Kaifan Lin, Yu-Hsuan Lin, Kai-Chiang Yang, Vladimir Ivanovitch Semenov, Hsin-Chih Lin, Miin-Jang Chen. Improvement of Corrosion Resistance and Biocompatibility of Biodegradable Mg–Ca Alloy by ALD HfZrO<sub>2</sub> Film. <em>Coatings</em> 12 (2022) 212.</p>
+  </div>
+  <div>
 
-<p><a href="https://doi.org/10.3390/coatings12020212">https://doi.org/10.3390/coatings12020212</a></p>
+    <div class="pub">
 
-<p>P.C. Lin, K.F. Lin, C. Chiu, V.I. Semenov, H.C. Lin, M.J. Chen. Effect of atomic layer plasma treatment on TALD-ZrO<sub>2</sub> film to improve the corrosion protection of Mg-Ca alloy. <em>Surface &amp; Coatings Technology</em> 427 (2021) 127811.</p>
+      <p>Pi-Chen Lin, Jun-Yu Li, Hou-Jen Chen, Kaifan Lin, Miin-Jang Chen, Kun-Ming Lin, Hsin-Chih Lin. Indirect Enhancement of ALD Thin-Film Properties Induced by the ECAP Modification of an As-Extruded Mg-Ca Alloy. <em>Micromachines</em> 15 (2024) 1006.</p>
 
-<p><a href="https://doi.org/10.1016/j.surfcoat.2021.127811">https://doi.org/10.1016/j.surfcoat.2021.127811</a></p>
+      <p><a href="https://doi.org/10.3390/mi15081006">https://doi.org/10.3390/mi15081006</a></p>
 
-<p>Six further papers list me as a co-author. Their topics are not all ALD. See <a href="/portfolio/publications/">Publications</a> for the full list.</p>
+    </div>
+
+    <div class="pub">
+
+      <p>Pi-Chen Lin, Kaifan Lin, Yu-Hsuan Lin, Kai-Chiang Yang, Vladimir Ivanovitch Semenov, Hsin-Chih Lin, Miin-Jang Chen. Improvement of Corrosion Resistance and Biocompatibility of Biodegradable Mg–Ca Alloy by ALD HfZrO<sub>2</sub> Film. <em>Coatings</em> 12 (2022) 212.</p>
+
+      <p><a href="https://doi.org/10.3390/coatings12020212">https://doi.org/10.3390/coatings12020212</a></p>
+
+    </div>
+
+    <div class="pub">
+
+      <p>P.C. Lin, K.F. Lin, C. Chiu, V.I. Semenov, H.C. Lin, M.J. Chen. Effect of atomic layer plasma treatment on TALD-ZrO<sub>2</sub> film to improve the corrosion protection of Mg-Ca alloy. <em>Surface &amp; Coatings Technology</em> 427 (2021) 127811.</p>
+
+      <p><a href="https://doi.org/10.1016/j.surfcoat.2021.127811">https://doi.org/10.1016/j.surfcoat.2021.127811</a></p>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="split">
+  <div>
+
+    <h3 class="tag" id="co-author">Co-author</h3>
+
+  </div>
+  <div>
+
+    <div class="pub">
+
+      <p>Hou-Jen Chen, Prakash Chandra Gautam, Pi-Chen Lin, Chih-Kai Wang, Hsin-Chih Lin. Friction stir processing–induced microstructure refinement enhances corrosion resistance of ZE52 magnesium alloy in simulated physiological environment. <em>Journal of Alloys and Compounds</em> 1057 (2026) 186706.</p>
+
+      <p><a href="https://doi.org/10.1016/j.jallcom.2026.186706">https://doi.org/10.1016/j.jallcom.2026.186706</a></p>
+
+    </div>
+
+    <div class="pub">
+
+      <p>Hou-Jen Chen, Kai-Chiang Yang, Pi-Chen Lin, Kaifan Lin, Miin-Jang Chen, Chen-Chie Wang, Chun Chiu, Hsin-Chih Lin. Multilayer Al<sub>2</sub>O<sub>3</sub>/ZrO<sub>2</sub> coatings via PEALD for enhanced corrosion resistance and biocompatibility of biodegradable Mg–Ca alloys. <em>Materials Chemistry and Physics</em> 345 (2025) 131297.</p>
+
+      <p><a href="https://doi.org/10.1016/j.matchemphys.2025.131297">https://doi.org/10.1016/j.matchemphys.2025.131297</a></p>
+
+    </div>
+
+    <div class="pub">
+
+      <p>Hou-Jen Chen, Ying-Chu Chen, Pi-Chen Lin, Kaifan Lin, Jonathan C. Lin, Miin-Jang Chen, Hsin-Chih Lin. Study of Atomic Layer Deposition Nano-Oxide Films on Corrosion Protection of Al-SiC Composites. <em>Materials</em> 16 (2023) 6149.</p>
+
+      <p><a href="https://doi.org/10.3390/ma16186149">https://doi.org/10.3390/ma16186149</a></p>
+
+    </div>
+
+    <div class="pub">
+
+      <p>Aqeel Abbas, Hui-Yun Hung, Pi-Chen Lin, Kai-Chang Yang, Minn-Chang Chen, Hsin-Chih Lin, Yin-Yi Han. Atomic layer deposited TiO<sub>2</sub> films on an equiatomic NiTi shape memory alloy for biomedical applications. <em>Journal of Alloys and Compounds</em> 886 (2021) 161282.</p>
+
+      <p><a href="https://doi.org/10.1016/j.jallcom.2021.161282">https://doi.org/10.1016/j.jallcom.2021.161282</a></p>
+
+    </div>
+
+    <div class="pub">
+
+      <p>Po-Shuan Yang, Yu-Tung Yin, Pi-Chen Lin, Liang-Yih Chen, Miin-Jang Chen. High chemical resistance and Raman enhancement in Ag/Al<sub>2</sub>O<sub>3</sub> core-shell plasmonic nanostructures tailored by atomic layer deposition. <em>Materials Chemistry and Physics</em> 223 (2019) 441–446.</p>
+
+      <p><a href="https://doi.org/10.1016/j.matchemphys.2018.11.009">https://doi.org/10.1016/j.matchemphys.2018.11.009</a></p>
+
+    </div>
+
+    <div class="pub">
+
+      <p>Bi-Shen Lee, Pi-Chen Lin, Ding-Zheng Lin, Ta-Jen Yen. Rapid Biochemical Mixture Screening by Three-Dimensional Patterned Multifunctional Substrate with Ultra-Thin Layer Chromatography (UTLC) and Surface Enhanced Raman Scattering (SERS). <em>Scientific Reports</em> 8 (2018) 516.</p>
+
+      <p><a href="https://doi.org/10.1038/s41598-017-18967-7">https://doi.org/10.1038/s41598-017-18967-7</a></p>
+
+    </div>
+
+  </div>
+</div>
 
 </article>
 
