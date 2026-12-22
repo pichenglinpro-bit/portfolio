@@ -1,0 +1,380 @@
+/* site.css：網站唯一的樣式檔（PLANS「我自己定的」）。
+   色票和字級只在檔頭的變數定義一次，下面的規則只用變數（TESTS STEP5-3）。 */
+
+:root {
+  /* 色票：第 07–09 頁（BRIEF「風格」），加上同一組灰階 */
+  --ink: #14171A;      /* 墨色：標題、內文 */
+  --sub: #57606A;      /* 深灰：圖說、第一條側邊細條、淺底框裡的灰字（PLANS 暫定第 4 項） */
+  --muted: #6E7781;    /* 灰：導覽、頁尾（PLANS 暫定第 4 項） */
+  --rule: #D8DEE4;     /* 細線、淺底框的框線 */
+  --frame: #24292F;    /* 細灰圖框：第 07 頁的圖框色，同一組灰階 */
+  --tint: #F6F8FA;     /* 淺底框 */
+  --paper: #FFFFFF;    /* 底色 */
+  --steel: #1F4E79;    /* 眉標、連結、清單的圓點 */
+  --violet: #5B4B8A;   /* 第二條側邊細條 */
+  --tag: #FFF3B0;      /* 黃底小標 */
+
+  /* 字級換算表（PLANS 暫定第 6 項）：桌機 */
+  --fs-meta: 12px;     /* 頁尾、眉標、導覽 */
+  --fs-letter: 13px;   /* 圖上分圖字母；也用在內文的上下標 */
+  --fs-caption: 14px;  /* 圖註 */
+  --fs-body: 18px;     /* 內文 */
+  --fs-tag: 20px;      /* 黃底小標 */
+  --fs-head: 23px;     /* 段落標題 */
+  --fs-title: 28px;    /* 頁面標題 */
+  --lh-body: 1.5;
+  --lh-head: 1.25;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* 線和版心：第 07 頁的 A4 尺寸乘上內文同一個比例（18 px ÷ 11 pt） */
+  --rule-heavy: 2px;   /* 頁首粗頂線，A4 是 1.5 pt */
+  --rule-hair: 1px;    /* 細線，A4 是 0.6 pt */
+  --rule-bar: 4px;     /* 側邊細條，A4 是 2.4 pt */
+  --page-width: 852px; /* 版心，A4 是 520.5 pt */
+  --gutter: 24px;
+}
+
+/* 860 px 以下：手機字級（字級換算表） */
+@media (max-width: 860px) {
+  :root {
+    --fs-letter: 12px;
+    --fs-caption: 12px;
+    --fs-body: 16px;
+    --fs-tag: 17px;
+    --fs-head: 20px;
+    --fs-title: 25px;
+    --gutter: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;     /* 段落最後一行不只剩一個字（PLANS「我自己定的」） */
+}
+
+a {
+  color: var(--steel);
+}
+
+/* 上下標：字級也要在字級表裡；line-height: 0 讓行距不被撐開 */
+sub,
+sup {
+  font-size: var(--fs-letter);
+  line-height: 0;
+}
+
+/* 圖（STEP 4）：跟著欄寬縮小，高度照比例，不會被拉扁或拉長。圖框和版面在 STEP 5 做。 */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.page {
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 24px var(--gutter) 0;
+}
+
+/* ── 頁首：粗頂線、眉標、編號導覽（第 07 頁） ── */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 8px 0;
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: var(--rule-hair) solid var(--rule);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-head);
+}
+
+.masthead sub,
+.footer sub {
+  font-size: var(--fs-meta);
+}
+
+.masthead__id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.masthead__name {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.masthead__name:hover,
+a.masthead__name:focus-visible {
+  text-decoration: underline;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--steel);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.masthead__nav {
+  margin-left: auto;
+}
+
+.masthead__nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.masthead__nav li {
+  color: var(--muted);
+}
+
+.masthead__nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead__nav a:hover,
+.masthead__nav a:focus-visible {
+  text-decoration: underline;
+}
+
+.masthead__nav .is-current {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ── 頁尾：細線、網站名稱、頁碼（第 07 頁） ── */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 48px;
+  padding: 8px 0 32px;
+  border-top: var(--rule-hair) solid var(--rule);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-head);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer__no {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ── 研究頁的版面（STEP 5）：照第 07 頁 ── */
+.study {
+  overflow-wrap: anywhere;   /* 很長的網址在窄螢幕上可以斷行，不撐出左右捲動 */
+}
+
+.study h1,
+.study h2,
+.study h3 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: var(--lh-head);
+}
+
+.study__title {
+  margin: 20px 0 16px;
+  font-size: var(--fs-title);
+}
+
+.study h2 {
+  margin: 40px 0 16px;
+  font-size: var(--fs-head);
+}
+
+/* 大段落之間的粗黑線：第 07 頁 Introduction 和 Result & Conclusion 之間（A4 1.3 pt） */
+.study > h2 {
+  padding-top: 16px;
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.study h3 {
+  font-size: var(--fs-tag);
+}
+
+.study p,
+.study ul {
+  margin: 0 0 16px;
+}
+
+.study ul {
+  padding-left: 24px;
+}
+
+.study li {
+  margin-bottom: 8px;
+}
+
+.study li::marker {
+  color: var(--steel);
+}
+
+/* 黃底小標（A4：上下 2.5 pt、左右 4.5 pt 的內距） */
+.study .tag {
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 4px 7px;
+  background: var(--tag);
+}
+
+/* 側邊細條：第 07 頁 Introduction 的兩段，第一段深灰、第二段紫 */
+.bar {
+  padding-left: 14px;
+  border-left: var(--rule-bar) solid var(--sub);
+}
+
+.bar--violet {
+  border-left-color: var(--violet);
+}
+
+/* 兩欄：圖在左、文字在右（第 07 頁左欄 245 pt、右欄 253 pt、中間 22.5 pt）。
+   資料檔裡文字在前、圖在後，改成一欄時就是先文字、後圖。 */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 245fr) minmax(0, 253fr);
+  grid-template-areas: "figure text";
+  column-gap: 36px;
+  align-items: start;
+  margin: 32px 0;
+}
+
+.row > .row__text {
+  grid-area: text;
+}
+
+.row > .figure {
+  grid-area: figure;
+}
+
+.row__text > :first-child {
+  margin-top: 0;
+}
+
+.row__text > :last-child {
+  margin-bottom: 0;
+}
+
+/* 淺底框裡的結果：資料圖窄、文字寬（第 07 頁中間 13.5 pt）。
+   圖欄要放得下圖說最後的「license (授權網址).」一整行，1:2 太窄，網址會從中間斷開。 */
+.row--results {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: 22px;
+  margin: 0;
+}
+
+/* 淺底框：第 07 頁的 Result & Conclusion 框（A4 框線 0.75 pt、內距 10 pt） */
+.box {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: var(--rule-hair) solid var(--rule);
+  background: var(--tint);
+}
+
+.box > :last-child {
+  margin-bottom: 0;
+}
+
+.box hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--rule);
+}
+
+/* 細灰圖框：第 07 頁框裡的資料圖（A4 0.65 pt）；示意圖不加框 */
+.box img {
+  border: var(--rule-hair) solid var(--frame);
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure__caption {
+  margin-top: 8px;
+  color: var(--sub);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
+}
+
+/* 兩欄：左邊窄欄放小標，右邊放清單（06 論文頁；PLANS「我自己定的」：論文頁的兩欄） */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  column-gap: 36px;
+  align-items: start;
+  margin: 32px 0;
+}
+
+/* 兩欄等寬（00 首頁：左 NPI、右 ALD） */
+.split--even {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.split > * > :first-child {
+  margin-top: 0;
+}
+
+.split > * > :last-child {
+  margin-bottom: 0;
+}
+
+/* 論文清單的一筆：書目、DOI 連結、我的角色，各一段 */
+.pub {
+  margin-bottom: 24px;
+}
+
+.pub p {
+  margin: 0;
+}
+
+/* 860 px 以下改成一欄（PLANS「我自己定的」：斷點） */
+@media (max-width: 860px) {
+  .split {
+    display: block;
+  }
+
+  .row {
+    display: block;
+  }
+
+  .row > .figure {
+    margin-top: 24px;
+  }
+
+  .row--results > .figure {
+    margin-top: 16px;
+  }
+}

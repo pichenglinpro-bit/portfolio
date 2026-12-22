@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three stages and two checks in one local tool · Pi-Cheng Lin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/portfolio/assets/css/site.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead">
+  <div class="masthead__id">
+    <a class="masthead__name" href="/portfolio/">Pi-Cheng Lin</a>
+    <p class="eyebrow">NPI · WORKFLOW TOOL</p>
+  </div>
+  <nav class="masthead__nav" aria-label="Pages">
+    <ol>
+      <li class="is-current"><a href="/portfolio/npi-tool/" aria-current="page">01 NPI Tool</a></li>
+      <li><a href="/portfolio/ald/">02 ALD Overview</a></li>
+      <li><a href="/portfolio/ald/ar-alpt/">03 Ar ALPT</a></li>
+      <li><a href="/portfolio/ald/cao-interlayer/">04 CaO Interlayer</a></li>
+      <li><a href="/portfolio/ald/hfzro2-eis/">05 HfZrO<sub>2</sub> EIS</a></li>
+      <li><a href="/portfolio/publications/">06 Publications</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main class="main">
+<article class="study">
+  <h1 class="study__title">Three stages and two checks in one local tool</h1>
+  <p class="lede">I built this tool myself. It takes a new product introduction (NPI) case through three stages, and two checks gate every output. All data in the tool are simulated, not real data.</p>
+
+<div class="row">
+  <div class="row__text">
+
+    <h2 id="workflow">Workflow</h2>
+
+    <p class="bar"><strong>Stages.</strong> Stage 1 is design for manufacturability (DFM) review, Stage 2 is engineering release, and Stage 3 is costing and formal quotation.</p>
+
+    <p class="bar bar--violet"><strong>Cases.</strong> The demo has three cases: a 12-channel anti-reflection (AR) fiber array, a 24-channel fiber array and a 36-channel fan-out cable.</p>
+
+  </div>
+
+  <figure class="figure">
+<img src="/portfolio/assets/img/npi-workbench.png" width="3040" height="2080" alt="Screenshot of the workbench, with interface text in Chinese: columns for the raw input and for Stages 1, 2 and 3, and a panel for the two checks." />
+<figcaption class="figure__caption">Workbench screenshot: the raw input, Stages 1, 2 and 3, and the two checks. All values shown are simulated.</figcaption>
+</figure>
+
+</div>
+
+<h2 id="outputs-and-safeguards">Outputs and safeguards</h2>
+
+<div class="box">
+
+  <h3 class="tag" id="outputs">Outputs</h3>
+
+  <div class="row">
+    <div class="row__text">
+
+      <p>Outputs include a part number, a process routing, a 3-page A3 drawing, a 7-sheet cost workbook and a quotation.</p>
+
+    </div>
+
+    <figure class="figure">
+<img src="/portfolio/assets/img/npi-drawing.png" width="3308" height="2339" alt="Engineering drawing on an A3 sheet: a plan view of a fiber array with a ribbon pigtail and a connector, a parts list, notes and a title block." />
+<figcaption class="figure__caption">Page 1 of the 3-page A3 drawing the tool generated for the 12-channel case. All data on it are simulated.</figcaption>
+</figure>
+
+  </div>
+
+  <hr />
+
+  <h3 class="tag" id="safeguards">Safeguards</h3>
+
+  <ul>
+    <li><strong>Two checks gate every output:</strong> no confidential data leaks and no invented numbers.</li>
+    <li><strong>Failing artificial intelligence (AI) output is retried, then dropped.</strong> Output that fails a check goes back to the same model with the error list, up to 2 retries. If it still fails, nothing is written.</li>
+    <li><strong>AI estimates wait for an engineer.</strong> Until an engineer signs them off, outbound files mark them as awaiting confirmation, and approval is blocked.</li>
+  </ul>
+
+</div>
+
+<h2 id="data-and-running-it">Data and running it</h2>
+
+<p class="bar"><strong>Simulated data.</strong> The factory rules were compiled from the company-level settings of a fiber array unit (FAU) document simulator. Demo fill-in values are not real labor hours, quantities or unit prices.</p>
+
+<p class="bar bar--violet"><strong>Local only.</strong> The tool runs as a local web app; the server binds only to 127.0.0.1.</p>
+
+</article>
+
+</main>
+<footer class="footer">
+  <p class="footer__site">Pi-Cheng Lin · Engineering Portfolio</p>
+  <p class="footer__no">01 / 06</p>
+</footer>
+
+</div>
+</body>
+</html>
