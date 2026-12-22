@@ -206,7 +206,6 @@ a.masthead__name:focus-visible {
 }
 
 .study__title {
-  margin: 20px 0 16px;
   font-size: var(--fs-title);
 }
 

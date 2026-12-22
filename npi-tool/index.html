@@ -27,7 +27,7 @@
 </header>
 
 <main class="main">
-<article class="study npi">
+<article class="study">
   <h1 class="study__title">From customer specification to quotation in one tool</h1>
   <p class="lede">I built a local artificial intelligence (AI)-enabled tool that takes a new product introduction (NPI) case from specification review to quotation. At work, the same approach cut document preparation from one to two weeks to about two days. All data in the tool are simulated.</p>
 
@@ -68,7 +68,7 @@
   <div class="row">
     <div class="row__text">
 
-      <p>The workflow has three stages: design for manufacturability (DFM) review, engineering release, and costing with quotation. An engineer approves each stage before the case moves on. Every outbound document is also checked for confidential data and invented numbers, and a failed check blocks the output.</p>
+      <p>The workflow has three stages: design for manufacturability (DFM) review, engineering release, and costing with quotation. An engineer approves the three stages in order. Every outbound document is also checked for confidential data and invented numbers, and a failed check blocks the output.</p>
 
       <p>I kept approval with people because AI cannot judge every risk, and people carry the final responsibility. An engineer can also judge issues that depend on real-world conditions. Catching a bad AI result early also avoids spending tokens on the steps after it.</p>
 
@@ -110,7 +110,7 @@
 <ul>
   <li><strong>Time.</strong> At work, this set of documents took me one to two weeks by hand, and now takes about two days with the same approach. This tool rebuilds that approach with simulated data.</li>
   <li><strong>Consistency.</strong> When an earlier stage is rerun, the tool clears the later files, so no drawing, BOM or cost sheet stays on an old version.</li>
-  <li><strong>Checks.</strong> In all three simulated demo cases, the checks found 0 confidential leaks, 0 invented numbers and 0 formula errors.</li>
+  <li><strong>Checks.</strong> All three simulated demo cases, run with saved AI results, passed every check: 0 confidential leaks, 0 invented numbers and 0 formula errors.</li>
 </ul>
 
 <h2 id="what-i-learned">What I learned</h2>
