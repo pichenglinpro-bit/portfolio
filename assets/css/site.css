@@ -15,34 +15,43 @@
   --tag: #FFE066;      /* 黃底小標 */
 
   /* 字級換算表（PLANS 暫定第 6 項）：桌機 */
-  --fs-meta: 12px;     /* 頁尾、眉標、導覽 */
-  --fs-letter: 13px;   /* 圖上分圖字母；也用在內文的上下標 */
-  --fs-caption: 14px;  /* 圖註 */
-  --fs-body: 18px;     /* 內文 */
-  --fs-tag: 20px;      /* 黃底小標 */
-  --fs-head: 23px;     /* 段落標題 */
-  --fs-title: 28px;    /* 頁面標題 */
-  --lh-body: 1.5;
+  --fs-meta: 13px;     /* 頁尾、眉標、導覽 */
+  --fs-letter: 14px;   /* 圖上分圖字母；也用在內文的上下標 */
+  --fs-caption: 15px;  /* 圖註 */
+  --fs-body: 17px;     /* 內文 */
+  --fs-tag: 21px;      /* 黃底小標 */
+  --fs-head: 24px;     /* 段落標題 */
+  --fs-title: 30px;    /* 頁面標題 */
+  --lh-body: 1.7;
   --lh-head: 1.25;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* 線和版心：第 07 頁的 A4 尺寸乘上內文同一個比例（18 px ÷ 11 pt） */
+  /* 線：第 07 頁的 A4 尺寸乘上 18 px ÷ 11 pt。版心和間距 2026-12-23 放寬（PLANS「版心和線」） */
   --rule-heavy: 2px;   /* 頁首粗頂線，A4 是 1.5 pt */
   --rule-hair: 1px;    /* 細線，A4 是 0.6 pt */
   --rule-bar: 4px;     /* 側邊細條，A4 是 2.4 pt */
-  --page-width: 852px; /* 版心，A4 是 520.5 pt */
+  --page-width: 1080px; /* 版心 */
+  --text-width: 760px; /* 整行的段落最寬到這裡，一行不會太長 */
+  --space-section: 72px; /* 大段落之間 */
+  --space-block: 40px;   /* 兩欄、三格之間 */
+  --space-column: 72px;  /* 左右兩欄中間 */
+  --space-inner: 24px;   /* 淺底框、卡片的內距 */
   --gutter: 24px;
 }
 
 /* 860 px 以下：手機字級（字級換算表） */
 @media (max-width: 860px) {
   :root {
-    --fs-letter: 12px;
-    --fs-caption: 12px;
-    --fs-body: 16px;
-    --fs-tag: 17px;
-    --fs-head: 20px;
-    --fs-title: 25px;
+    --fs-meta: 12px;
+    --fs-letter: 13px;
+    --fs-caption: 13px;
+    --fs-body: 17px;
+    --fs-tag: 18px;
+    --fs-head: 21px;
+    --fs-title: 26px;
+    --space-section: 48px;
+    --space-block: 32px;
+    --space-inner: 16px;
     --gutter: 16px;
   }
 }
@@ -174,7 +183,7 @@ a.masthead__name:focus-visible {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 16px;
-  margin-top: 48px;
+  margin-top: var(--space-section);
   padding: 8px 0 32px;
   border-top: var(--rule-hair) solid var(--rule);
   color: var(--muted);
@@ -210,13 +219,13 @@ a.masthead__name:focus-visible {
 }
 
 .study h2 {
-  margin: 40px 0 16px;
+  margin: var(--space-section) 0 20px;
   font-size: var(--fs-head);
 }
 
 /* 大段落之間的粗黑線：第 07 頁 Introduction 和 Result & Conclusion 之間（A4 1.3 pt） */
 .study > h2 {
-  padding-top: 16px;
+  padding-top: 24px;
   border-top: var(--rule-heavy) solid var(--ink);
 }
 
@@ -227,7 +236,13 @@ a.masthead__name:focus-visible {
 .study p,
 .study ul,
 .study ol {
-  margin: 0 0 16px;
+  margin: 0 0 20px;
+}
+
+.study > p,
+.study > ul,
+.study > ol {
+  max-width: var(--text-width);
 }
 
 .study ul,
@@ -267,9 +282,9 @@ a.masthead__name:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 245fr) minmax(0, 253fr);
   grid-template-areas: "figure text";
-  column-gap: 36px;
+  column-gap: var(--space-column);
   align-items: start;
-  margin: 32px 0;
+  margin: var(--space-block) 0;
 }
 
 .row > .row__text {
@@ -288,18 +303,123 @@ a.masthead__name:focus-visible {
   margin-bottom: 0;
 }
 
+/* 06 Co-author Studies：一篇論文一段，照期刊的版面。上面一條粗黑線，依序是期刊和年份、標題、作者、
+   Summary、一組圖、兩欄正文、我的角色和連結。 */
+.paper {
+  margin-top: var(--space-section);
+  padding-top: var(--space-block);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.paper__meta {
+  margin-bottom: 8px;
+  color: var(--main);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.study .paper h2 {
+  max-width: var(--text-width);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+.paper__authors {
+  max-width: var(--text-width);
+  margin-bottom: 32px;
+  color: var(--sub);
+  font-size: var(--fs-caption);
+}
+
+.paper__authors strong {
+  color: var(--ink);
+}
+
+.paper > p {
+  max-width: var(--text-width);
+}
+
+/* 一組圖：上下各一條細線。分圖 a 在左；右邊放 b，三張的時候 b、c 上下排。 */
+.plate {
+  margin: var(--space-block) 0;
+  padding: var(--space-inner) 0;
+  border-top: var(--rule-hair) solid var(--rule);
+  border-bottom: var(--rule-hair) solid var(--rule);
+}
+
+.plate__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  column-gap: var(--space-block);
+  row-gap: 24px;
+  align-items: start;
+}
+
+.plate--3 .plate__panel:first-child {
+  grid-row: span 2;
+}
+
+.plate__panel strong {
+  color: var(--ink);
+}
+
+.plate__title {
+  margin-top: 24px;
+  color: var(--ink);
+  font-size: var(--fs-caption);
+}
+
+/* 兩欄正文：左邊背景和方法，右邊結果和結論 */
+.paper__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-column);
+  align-items: start;
+}
+
+.paper__body > div > :first-child {
+  margin-top: 0;
+}
+
+.paper__foot {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: var(--rule-hair) solid var(--rule);
+}
+
+.study .paper__foot p {
+  margin-bottom: 4px;
+}
+
+/* 最後一篇下面的那一行：和上面的論文隔開 */
+.paper + p {
+  margin-top: var(--space-block);
+}
+
+/* 段落上面的藍色小標（06） */
+.study .label {
+  margin: 0 0 8px;
+  color: var(--main);
+  font-size: var(--fs-caption);
+}
+
+.study p + .label {
+  margin-top: 32px;
+}
+
 /* 淺底框裡的結果：資料圖窄、文字寬（第 07 頁中間 13.5 pt）。
    圖欄要放得下圖說最後的「license (授權網址).」一整行，1:2 太窄，網址會從中間斷開。 */
 .row--results {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  column-gap: 22px;
+  column-gap: var(--space-block);
   margin: 0;
 }
 
 /* 淺底框：第 07 頁的 Result & Conclusion 框（A4 框線 0.75 pt、內距 10 pt） */
 .box {
-  margin: 0 0 16px;
-  padding: 16px;
+  margin: 0 0 var(--space-block);
+  padding: var(--space-inner);
   border: var(--rule-hair) solid var(--rule);
   background: var(--tint);
 }
@@ -309,7 +429,7 @@ a.masthead__name:focus-visible {
 }
 
 .box hr {
-  margin: 20px 0;
+  margin: var(--space-block) 0;
   border: 0;
   border-top: var(--rule-hair) solid var(--rule);
 }
@@ -318,14 +438,14 @@ a.masthead__name:focus-visible {
 .study .cells {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0 0 32px;
+  gap: 24px;
+  margin: 0 0 var(--space-block);
   counter-reset: cell;
 }
 
 .study .cells > div {
   margin: 0;
-  padding: 16px;
+  padding: var(--space-inner);
   border: var(--rule-hair) solid var(--rule);
   background: var(--tint);
   counter-increment: cell;
@@ -364,9 +484,9 @@ a.masthead__name:focus-visible {
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  column-gap: 36px;
+  column-gap: var(--space-column);
   align-items: start;
-  margin: 32px 0;
+  margin: var(--space-block) 0;
 }
 
 /* 02 總覽：左欄放得下「Buffer Layer Control」一整行 */
@@ -374,15 +494,16 @@ a.masthead__name:focus-visible {
   grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
 }
 
-/* 兩欄等寬（00 首頁：左 NPI、右 ALD） */
-.split--even {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+/* 三欄等寬（00 首頁：NPI、ALD、共同作者） */
+.split--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
   align-items: stretch;
 }
 
 /* 比 .study h1 優先，標題的間距才不會被它歸零 */
 .study .study__title {
-  margin: 20px 0 16px;
+  margin: var(--space-block) 0 16px;
 }
 
 /* 00 首頁：標題顯示成大寫，資料檔照一般寫法 */
@@ -390,7 +511,7 @@ a.masthead__name:focus-visible {
   text-transform: uppercase;
 }
 
-/* 卡片（00 首頁）：和淺底框同一套底色和細線，上緣一條粗色線，左藍、右橘。
+/* 卡片（00 首頁）：和淺底框同一套底色和細線，上緣一條粗色線，依序藍、橘、墨色。
    整張都能點，連結是標題那一行。不用陰影、漸層、圓角（BRIEF「裝飾」）。 */
 .card {
   position: relative;
@@ -413,6 +534,10 @@ a.masthead__name:focus-visible {
   background: var(--second);
 }
 
+.card--third::before {
+  background: var(--ink);
+}
+
 .study .card__no {
   margin: 0 0 8px;
   color: var(--main);
@@ -421,6 +546,7 @@ a.masthead__name:focus-visible {
 
 .study .card h2 {
   margin: 0 0 16px;
+  text-wrap: balance;    /* 標題各行差不多長，最後一行不只剩一個字 */
 }
 
 .card h2 a {
@@ -462,7 +588,7 @@ a.masthead__name:focus-visible {
 
 /* 論文清單的一筆：書目、DOI 連結、我的角色，各一段 */
 .pub {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .pub p {
@@ -489,6 +615,19 @@ a.masthead__name:focus-visible {
 
   .row {
     display: block;
+  }
+
+  .plate__panels,
+  .paper__body {
+    display: block;
+  }
+
+  .plate__panel + .plate__panel {
+    margin-top: 24px;
+  }
+
+  .paper__body > div + div {
+    margin-top: 32px;
   }
 
   .row > .figure {
